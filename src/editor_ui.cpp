@@ -650,9 +650,10 @@ void EditorUi::DrawGraph(Rect r)
     ImGui::SetCursorScreenPos(a);
     ImGui::SetNextItemAllowOverlap();
     ImGui::InvisibleButton("graph", ImVec2(r.w, r.h)); // clicks between the nodes stay in the graph
+    const int front = m_band; // the selected one last, on top; grabbing a node changes m_band in the loop
     for (int n = 0; n < kBands; ++n)
     {
-        const int i = (n + m_band + 1) % kBands; // the selected one last, on top
+        const int i = (n + front + 1) % kBands;
         const BandSettings& s = m_now.bands[size_t(i)];
         const float radius = S(10);
         const ImVec2 c(xOf(s.freq), std::clamp(yOf(nodeDb(s)), r.y + radius, r.y + plotH - radius));

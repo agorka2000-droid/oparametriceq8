@@ -714,6 +714,13 @@ void Editor(const clap_plugin_factory* f)
     w.Run(0.2);
     Check(plug.Get(q) > before, "the wheel over a node raises Q");
 
+    // a node that is not the selected one: grabbing it also selects it
+    const int begun = w.told.begins, ended = w.told.ends;
+    const double pos4 = plug.Get(BandParam(0, 3, kBandFreq));
+    w.Drag(nodeX(pos4), nodeY(0), nodeX(pos4), nodeY(-6));
+    Check(std::fabs(plug.Get(BandParam(0, 3, kBandGain)) + 6) < 0.5, Fmt("dragging node 4 sets its gain (%s)", plug.Text(BandParam(0, 3, kBandGain), plug.Get(BandParam(0, 3, kBandGain))).c_str()));
+    Check(w.told.begins - begun == 2 && w.told.ends - ended == 2, Fmt("in one gesture each (%d begun, %d ended)", w.told.begins - begun, w.told.ends - ended));
+
     w.Click(12 + 172 + 29 + 13, 24); // snapshot B
     Check(plug.Get(kParamSnapshot) == 1, "a click on B switches the snapshot");
     w.Click(12 + 172 + 13, 24);
