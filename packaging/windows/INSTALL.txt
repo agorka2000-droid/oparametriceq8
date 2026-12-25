@@ -1,0 +1,13 @@
+OParametricEQ8 for Windows x64
+
+The installer (OParametricEQ8-<version>-windows-x64-setup.exe) does all of this for you.
+To install from this zip by hand:
+
+  CLAP:        copy "OParametricEQ8.clap" to C:\Program Files\Common Files\CLAP
+               (or, for your user only, %LOCALAPPDATA%\Programs\Common\CLAP)
+  VST3:        copy the folder "OParametricEQ8.vst3" to C:\Program Files\Common Files\VST3
+               (or %LOCALAPPDATA%\Programs\Common\VST3)
+
+Then rescan plugins in your DAW.
+
+More: https://github.com/agorka2000-droid/oparametriceq8#readme
