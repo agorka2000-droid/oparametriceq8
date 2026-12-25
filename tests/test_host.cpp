@@ -605,9 +605,15 @@ struct EditorWindowHost
     OutEvents told;
     uint64_t at = 0;
 
-    // The mouse here is made of messages. The real one is elsewhere, so Windows would say that it left.
+    // The mouse here is made of messages, and the desktop goes on around it: the real mouse is
+    // elsewhere, so Windows would say that it left, and another window may take the focus while a
+    // button is held, which ends a drag. The editor is not told of either.
     static inline WNDPROC s_editorProc = nullptr;
-    static LRESULT CALLBACK WithoutLeave(HWND h, UINT m, WPARAM w, LPARAM l) { return m == WM_MOUSELEAVE ? 0 : CallWindowProcW(s_editorProc, h, m, w, l); }
+    static LRESULT CALLBACK OnlyTheTest(HWND h, UINT m, WPARAM w, LPARAM l)
+    {
+        const bool desktop = m == WM_MOUSELEAVE || m == WM_KILLFOCUS || m == WM_CANCELMODE || m == WM_CAPTURECHANGED;
+        return desktop ? 0 : CallWindowProcW(s_editorProc, h, m, w, l);
+    }
 
     /// hidden: for the tests, off the screen and with the mouse of Move() and the like.
     EditorWindowHost(Plug& p, bool hidden, double scale = 1) : plug(p), gui(static_cast<const clap_plugin_gui*>(p.p->get_extension(p.p, CLAP_EXT_GUI)))
@@ -635,7 +641,7 @@ struct EditorWindowHost
         gui->show(plug.p);
         child = GetWindow(parent, GW_CHILD);
         if (hidden && child)
-            s_editorProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(child, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&WithoutLeave)));
+            s_editorProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(child, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&OnlyTheTest)));
     }
     ~EditorWindowHost()
     {
