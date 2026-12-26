@@ -205,6 +205,7 @@ jobs:
           **macOS 10.15 or later, Apple Silicon and Intel**
           - \`OParametricEQ8-${VERSION}-macos.pkg\`: installs the CLAP, VST3 and AU into \`/Library/Audio/Plug-Ins\` (Customize picks among them).
           - Not notarized by Apple: double-clicking the package says it "cannot be opened". Right-click (Control-click) it and choose **Open**, then **Open** again; or open it once, then **System Settings > Privacy & Security > Open Anyway**. Details: [docs/install.md](https://github.com/${{ github.repository }}/blob/v${VERSION}/docs/install.md).
+          - The editor window has not been tried by hand on macOS yet; the sound, the formats and the installer are tested automatically. If something is wrong with it, please [open an issue](https://github.com/${{ github.repository }}/issues).
 
           \`.sha256\` files have the checksums.
           EOF

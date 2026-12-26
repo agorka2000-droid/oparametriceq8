@@ -44,8 +44,14 @@ The window can be resized; **View** sets the size of what is in it.
 
 ## Installing
 
-There is no release yet. When there is one, [docs/install.md](docs/install.md) tells what goes where.
-Until then, build it.
+Get the installer from the [releases](https://github.com/agorka2000-droid/oparametriceq8/releases/latest):
+the `.exe` for Windows 10 and 11 (x64), the `.pkg` for macOS 10.15 or later (Apple Silicon and
+Intel). [docs/install.md](docs/install.md) tells what goes where, and how to open installers that
+are not signed.
+
+The editor has been used on Windows only. On macOS the sound, the formats and the installer are
+tested automatically, but nobody has looked at the window yet: if something is wrong with it, please
+[open an issue](https://github.com/agorka2000-droid/oparametriceq8/issues).
 
 ## Building
 
